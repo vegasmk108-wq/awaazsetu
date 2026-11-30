@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AwaazSetu - Your Voice, Your Right</title>
+
+    <!-- Connect CSS design file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVIGATION BAR ================= -->
+
+    <header>
+
+        <h2 class="logo">AwaazSetu</h2>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#report">Report a Problem</a>
+            <a href="#track">Track Complaint</a>
+        </nav>
+
+    </header>
+
+
+    <!-- ================= HOMEPAGE ================= -->
+
+    <section id="home" class="hero">
+
+        <p class="small-heading">YOUR VOICE MATTERS</p>
+
+        <h1>
+            Your Voice. Your Right.
+            <br>
+            Your Resolution.
+        </h1>
+
+        <p>
+            Report civic problems using your voice.
+            Speak in Hindi or English and let your
+            voice be heard.
+        </p>
+
+        <button id="reportButton">
+            Report a Problem
+        </button>
+
+        <p class="demo-note">
+            Demo only — complaints are not submitted
+            to government departments.
+        </p>
+
+    </section>
+
+
+    <!-- ================= HOW IT WORKS ================= -->
+
+    <section class="features">
+
+        <h2>How AwaazSetu Works</h2>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <h3>01. Speak</h3>
+                <p>
+                    Explain your civic problem naturally
+                    in Hindi or English.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>02. Review</h3>
+                <p>
+                    Check and correct your complaint details
+                    before registering.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>03. Track</h3>
+                <p>
+                    Follow your demo complaint and
+                    see its progress.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= VOICE COMPLAINT SECTION ================= -->
+
+    <section id="report" class="voice-section">
+
+        <h2>Tell Us Your Problem</h2>
+
+        <p>
+            Speak naturally. You can report your problem
+            in Hindi or English.
+        </p>
+
+        <!-- Choose language -->
+
+        <label for="language">
+            Choose your language:
+        </label>
+
+        <select id="language">
+
+            <option value="en-IN">
+                English
+            </option>
+
+            <option value="hi-IN">
+                हिन्दी
+            </option>
+
+        </select>
+
+
+        <!-- Microphone buttons -->
+
+        <div class="microphone-area">
+
+            <button id="startButton">
+                🎤 Start Speaking
+            </button>
+
+            <button id="stopButton" disabled>
+                Stop Listening
+            </button>
+
+        </div>
+
+
+        <!-- Voice status -->
+
+        <p id="voiceStatus" aria-live="polite">
+            Your microphone is ready.
+        </p>
+
+
+        <!-- Complaint text -->
+
+        <textarea
+            id="complaintText"
+            rows="5"
+            placeholder="Your spoken complaint will appear here. You can also type your problem..."
+        ></textarea>
+
+        <p class="help-text">
+            Please check your words before continuing.
+        </p>
+
+
+        <!-- Understand complaint button -->
+
+        <button id="analyseButton">
+            Understand My Complaint
+        </button>
+
+
+        <!-- ================= COMPLAINT SUMMARY ================= -->
+
+        <div id="complaintResult" class="result-box" hidden>
+
+            <h3>Your Complaint Summary</h3>
+
+            <label for="categoryResult">
+                Problem Category
+            </label>
+
+            <input
+                type="text"
+                id="categoryResult"
+            >
+
+
+            <label for="descriptionResult">
+                Problem Description
+            </label>
+
+            <textarea
+                id="descriptionResult"
+                rows="3"
+            ></textarea>
+
+
+            <label for="locationResult">
+                Location
+            </label>
+
+            <input
+                type="text"
+                id="locationResult"
+            >
+
+
+            <label for="durationResult">
+                How long has the problem existed?
+            </label>
+
+            <input
+                type="text"
+                id="durationResult"
+            >
+
+
+            <p>
+                Please check and correct these details
+                before registering.
+            </p>
+
+
+            <!-- Register complaint button -->
+
+            <button id="registerButton">
+                Register Demo Complaint
+            </button>
+
+
+            <!-- Registration confirmation -->
+
+            <div id="registrationResult" hidden>
+
+                <h3>Complaint Registered!</h3>
+
+                <p>Your complaint ID is:</p>
+
+                <h2 id="generatedId"></h2>
+
+                <p>
+                    Save this ID to track your complaint later.
+                </p>
+
+                <p>
+                    Demo only — this complaint has not been
+                    submitted to any government department.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= TRACKING SECTION ================= -->
+
+    <section id="track" class="tracking">
+
+        <h2>Already Reported a Problem?</h2>
+
+        <p>
+            Enter your AwaazSetu demo complaint ID.
+        </p>
+
+
+        <!-- Complaint ID input -->
+
+        <input
+            type="text"
+            id="complaintId"
+            placeholder="Example: AS-2026-0001"
+        >
+
+
+        <button id="trackButton">
+            Track Complaint
+        </button>
+
+
+        <!-- ================= TRACKING RESULT ================= -->
+
+        <div id="trackingResult" hidden>
+
+            <h3>Complaint Details</h3>
+
+            <p>
+                <strong>Complaint ID:</strong>
+                <span id="trackId"></span>
+            </p>
+
+            <p>
+                <strong>Category:</strong>
+                <span id="trackCategory"></span>
+            </p>
+
+            <p>
+                <strong>Description:</strong>
+                <span id="trackDescription"></span>
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                <span id="trackLocation"></span>
+            </p>
+
+            <p>
+                <strong>Duration:</strong>
+                <span id="trackDuration"></span>
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                <span id="trackStatus"></span>
+            </p>
+
+            <p>
+                <strong>Registered on:</strong>
+                <span id="trackDate"></span>
+            </p>
+
+
+            <hr>
+
+
+            <!-- ================= PROGRESS TIMELINE ================= -->
+
+            <h3>Complaint Progress</h3>
+
+            <div class="timeline">
+
+                <div class="timeline-step" id="stepReceived">
+
+                    <span class="timeline-dot"></span>
+
+                    <div>
+                        <strong>Received</strong>
+                        <p>Complaint registered successfully.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="timeline-step" id="stepReview">
+
+                    <span class="timeline-dot"></span>
+
+                    <div>
+                        <strong>Under Review</strong>
+                        <p>Complaint is awaiting review.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="timeline-step" id="stepAction">
+
+                    <span class="timeline-dot"></span>
+
+                    <div>
+                        <strong>Action in Progress</strong>
+                        <p>Action is being demonstrated.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="timeline-step" id="stepResolved">
+
+                    <span class="timeline-dot"></span>
+
+                    <div>
+                        <strong>Resolved</strong>
+                        <p>Complaint marked as resolved.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <p class="demo-note">
+                All progress updates are simulated for demonstration.
+            </p>
+
+
+            <hr>
+
+
+            <!-- ================= DEMO OFFICER PANEL ================= -->
+
+            <h3>Demo Officer Panel</h3>
+
+            <p>
+                Simulate an update to this complaint.
+            </p>
+
+            <label for="newStatus">
+                Select a new status:
+            </label>
+
+
+            <select id="newStatus">
+
+                <option value="Received">
+                    Received
+                </option>
+
+                <option value="Under Review">
+                    Under Review
+                </option>
+
+                <option value="Action in Progress">
+                    Action in Progress
+                </option>
+
+                <option value="Resolved">
+                    Resolved
+                </option>
+
+            </select>
+
+
+            <button id="updateStatusButton">
+                Update Demo Status
+            </button>
+
+
+            <p class="help-text">
+                Demo feature only. This does not update
+                any government record.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <h3>AwaazSetu</h3>
+
+        <p>
+            Speak. Report. Track. Get Heard.
+        </p>
+
+        <p>
+            Built to make civic reporting more accessible.
+        </p>
+
+        <p>
+            Demo prototype — not connected to government systems.
+        </p>
+
+    </footer>
+
+
+    <!-- Connect JavaScript file -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
+
+
